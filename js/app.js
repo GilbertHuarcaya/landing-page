@@ -18,25 +18,8 @@
     return cur
   }
 
-  async function loadComponent(path){
-    const res = await fetch(path)
-    return await res.text()
-  }
-
   async function loadAll(){
     await loadTranslations(defaultLang)
-    const components = ['sections/header.html','sections/hero.html','sections/features.html','sections/fleet.html','sections/how.html','sections/requirements.html','sections/testimonials.html','sections/faq.html','sections/contact.html','sections/footer.html']
-    const app = document.createElement('div')
-    for(const c of components){
-      const html = await loadComponent(c)
-      const wrapper = document.createElement('div')
-      wrapper.innerHTML = html
-      app.appendChild(wrapper)
-    }
-    document.body.insertBefore(app, document.querySelector('script[src$="js/app.js"]'))
-    // after insertion remove old static main if exists
-    const oldMain = document.querySelector('main')
-    if(oldMain) oldMain.remove()
     applyTranslations()
     initUI()
     // Apply translations again after dynamic content is rendered

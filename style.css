@@ -1,7 +1,6 @@
 :root{
   --font-base: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   --color-primary: #0D6EFD;
-  --color-accent: #FF7A59;
   --bg: #ffffff;
   --text: #111827;
   --gap: 16px;

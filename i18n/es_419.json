@@ -77,6 +77,14 @@
       "4":{"name":"Ana López","location":"Trujillo","text":"Increíble servicio al cliente."}
     }
   },
+  "videos":{
+    "title":"Conoce Rent2Go en video",
+    "lead":"Mira dos videos breves para entender mejor la experiencia y el flujo de reserva.",
+    "items":{
+      "1":{"title":"Resumen del servicio","desc":"Una vista rápida de cómo funciona Rent2Go."},
+      "2":{"title":"Guía de reserva","desc":"Paso a paso para reservar desde la web o la app."}
+    }
+  },
   "faq":{
     "title":"Preguntas Frecuentes",
     "lead":"Encuentra respuestas a las preguntas más comunes sobre nuestro servicio de alquiler.",
@@ -112,7 +120,8 @@
       "enddate":"Fecha de fin",
       "message":"Mensaje (opcional)",
       "submit":"Solicitar reserva"
-    }
+    },
+    "success":"¡Tu solicitud fue enviada con éxito!"
   },
   "footer":{
     "description":"Brindando experiencias de alquiler de vehículos excepcionales en Perú.",

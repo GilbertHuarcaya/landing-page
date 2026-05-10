@@ -77,6 +77,14 @@
       "4":{"name":"Ana López","location":"Trujillo","text":"Incredible customer service."}
     }
   },
+  "videos":{
+    "title":"Get to know Rent2Go in video",
+    "lead":"Watch two short videos to better understand the experience and booking flow.",
+    "items":{
+      "1":{"title":"Service overview","desc":"A quick look at how Rent2Go works."},
+      "2":{"title":"Booking guide","desc":"Step-by-step reservation flow from the web or app."}
+    }
+  },
   "faq":{
     "title":"Frequently Asked Questions",
     "lead":"Find answers to common questions about our rental service.",
@@ -112,7 +120,8 @@
       "enddate":"End date",
       "message":"Message (optional)",
       "submit":"Request reservation"
-    }
+    },
+    "success":"Your request was sent successfully!"
   },
   "footer":{
     "description":"Providing exceptional vehicle rental experiences across Peru.",
