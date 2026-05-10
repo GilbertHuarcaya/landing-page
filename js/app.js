@@ -1,7 +1,13 @@
 // App JS: render content and add interactions
 (async function(){
   // load i18n and components, then initialize UI
-  const defaultLang = localStorage.getItem('r2g_lang') || 'en_US'
+  const resolveLang = lang => lang === 'es_419' ? 'es_419' : 'en_US'
+  const defaultLang = resolveLang(localStorage.getItem('r2g_lang') || 'en_US')
+  const languageOptions = {
+    en_US: { short: 'EN', ariaLabel: 'Switch language to Spanish' },
+    es_419: { short: 'ES', ariaLabel: 'Cambiar idioma a inglés' },
+  }
+  const themeMeta = document.querySelector('meta[name="theme-color"]')
   let translations = {}
   async function loadTranslations(lang){
     try{
@@ -42,15 +48,45 @@
   }
 
   function initUI(){
-  // Theme toggle
     const themeToggle = document.getElementById('theme-toggle')
-    const isDarkMode = localStorage.getItem('r2g_theme') === 'dark'
-    if(isDarkMode) document.documentElement.classList.add('dark')
-    
+    const langToggle = document.getElementById('lang-toggle')
+    const storedTheme = localStorage.getItem('r2g_theme')
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+    const initialTheme = storedTheme || (prefersDark ? 'dark' : 'light')
+
+    function syncLanguageControls(lang){
+      const activeLang = resolveLang(lang)
+      if(langToggle){
+        const language = languageOptions[activeLang]
+        langToggle.textContent = language.short
+        langToggle.setAttribute('aria-label', language.ariaLabel)
+        langToggle.setAttribute('aria-pressed', String(activeLang === 'es_419'))
+      }
+      document.documentElement.lang = activeLang === 'es_419' ? 'es' : 'en'
+    }
+
+    function applyTheme(theme){
+      const isDark = theme === 'dark'
+      document.documentElement.classList.toggle('dark', isDark)
+      document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+      localStorage.setItem('r2g_theme', theme)
+      if(themeMeta){
+        themeMeta.setAttribute('content', isDark ? '#0f172a' : '#ffffff')
+      }
+      if(themeToggle){
+        themeToggle.setAttribute('aria-pressed', String(isDark))
+        themeToggle.setAttribute('aria-label', isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro')
+        themeToggle.textContent = isDark ? '☀️' : '🌓'
+      }
+    }
+
+    applyTheme(initialTheme)
+    syncLanguageControls(defaultLang)
+
     if(themeToggle){
       themeToggle.addEventListener('click', ()=>{
-        const isDark = document.documentElement.classList.toggle('dark')
-        localStorage.setItem('r2g_theme', isDark ? 'dark' : 'light')
+        const nextTheme = document.documentElement.classList.contains('dark') ? 'light' : 'dark'
+        applyTheme(nextTheme)
       })
     }
 
@@ -60,19 +96,28 @@
     if(menuToggle && mobileNav){
       menuToggle.addEventListener('click', ()=>{
         const open = mobileNav.getAttribute('aria-hidden') === 'false'
-        mobileNav.style.display = open ? 'none' : 'block'
-        mobileNav.setAttribute('aria-hidden', (!open).toString())
+        const nextOpen = !open
+        mobileNav.style.display = nextOpen ? 'block' : 'none'
+        mobileNav.setAttribute('aria-hidden', (!nextOpen).toString())
+        menuToggle.setAttribute('aria-expanded', nextOpen.toString())
+      })
+
+      mobileNav.querySelectorAll('a').forEach(link=>{
+        link.addEventListener('click', ()=>{
+          mobileNav.style.display = 'none'
+          mobileNav.setAttribute('aria-hidden', 'true')
+          menuToggle.setAttribute('aria-expanded', 'false')
+        })
       })
     }
 
-    // language selector
-    const langSelect = document.getElementById('lang-select')
-    if(langSelect){
-      langSelect.value = defaultLang
-      langSelect.addEventListener('change', async (e)=>{
-        const lang = e.target.value
-        localStorage.setItem('r2g_lang', lang)
-        await loadTranslations(lang)
+    if(langToggle){
+      langToggle.addEventListener('click', async ()=>{
+        const currentLang = resolveLang(localStorage.getItem('r2g_lang') || defaultLang)
+        const nextLang = currentLang === 'en_US' ? 'es_419' : 'en_US'
+        localStorage.setItem('r2g_lang', nextLang)
+        syncLanguageControls(nextLang)
+        await loadTranslations(nextLang)
         applyTranslations()
       })
     }

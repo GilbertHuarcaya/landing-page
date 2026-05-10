@@ -3,8 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Rent2Go – Alquila y monetiza vehículos</title>
     <meta name="description" content="Rent2Go — Alquila y monetiza vehículos fácilmente" />
+    <script>
+      (function () {
+        try {
+          const storedTheme = localStorage.getItem('r2g_theme');
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = storedTheme || (prefersDark ? 'dark' : 'light');
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {}
+      })();
+    </script>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
@@ -22,15 +35,17 @@
         </nav>
 
         <div class="actions">
-          <label for="lang-select" class="sr-only">Language</label>
-          <select id="lang-select" aria-label="Select language">
-            <option value="en_US">English</option>
-            <option value="es_419">Español (LatAm)</option>
-          </select>
-          <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">🌓</button>
-          <a class="btn-outline" href="#contact" data-i18n="auth.login">Iniciar sesión</a>
-          <a class="btn-primary" href="#contact" data-i18n="cta.reserve">Reservar ahora</a>
-          <button id="menu-toggle" class="btn-icon mobile-only" aria-label="Abrir menú">☰</button>
+          <div class="header-tools">
+            <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language to Spanish" aria-pressed="false">EN</button>
+            <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme" aria-pressed="false">🌓</button>
+          </div>
+
+          <div class="header-cta">
+            <a class="btn-outline" href="#contact" data-i18n="auth.login">Iniciar sesión</a>
+            <a class="btn-primary" href="#contact" data-i18n="cta.reserve">Reservar ahora</a>
+          </div>
+
+          <button id="menu-toggle" class="btn-icon mobile-only" aria-label="Abrir menú" aria-expanded="false">☰</button>
         </div>
       </div>
 
