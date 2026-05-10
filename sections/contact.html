@@ -1,0 +1,48 @@
+<section id="contact" class="section cta-section" role="region" aria-label="Contact">
+  <div class="cta-bg" aria-hidden="true"></div>
+  <div class="container cta-grid">
+    <div class="cta-info">
+      <h2 data-i18n="contact.title">¿Listo para explorar Perú con estilo?</h2>
+      <p data-i18n="contact.lead">Reserva tu vehículo ahora y disfruta de una experiencia de alquiler sin complicaciones con Rent2Go.</p>
+      <div class="contact-cards">
+        <div>
+          <h4 data-i18n="contact.location.title">Ubicación</h4>
+          <p data-i18n="contact.location.value">Av. La Marina 3245, San Miguel — Lima, Perú</p>
+        </div>
+        <div>
+          <h4 data-i18n="contact.contact.title">Contáctanos</h4>
+          <p data-i18n="contact.contact.value">+51 1 234 5678<br/>info@rent2go.pe</p>
+        </div>
+        <div>
+          <h4 data-i18n="contact.hours.title">Horario</h4>
+          <p data-i18n="contact.hours.value">Lun-Vie 8:00-20:00<br/>Sáb-Dom 9:00-18:00</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-form">
+      <div class="card form-card">
+        <h3 data-i18n="contact.form.title">Reserva tu vehículo</h3>
+        <div id="form-success" class="alert success" style="display:none" role="status" aria-live="polite">¡Solicitud enviada con éxito!</div>
+        <form id="contact-form">
+          <div class="grid form-grid">
+            <input name="name" placeholder="Nombre completo" required aria-label="Nombre completo" />
+            <input name="email" type="email" placeholder="Correo electrónico" required aria-label="Correo electrónico" />
+            <input name="phone" placeholder="Teléfono" required aria-label="Teléfono" />
+            <select name="carType" required aria-label="Tipo de vehículo">
+              <option value="" data-i18n="contact.form.select">Selecciona un tipo de vehículo</option>
+              <option value="Económico">Económico</option>
+              <option value="suv">SUV</option>
+              <option value="Lujo">Lujo</option>
+              <option value="van">Van</option>
+            </select>
+            <input name="pickupDate" type="date" required aria-label="Fecha de recogida" />
+            <input name="returnDate" type="date" required aria-label="Fecha de devolución" />
+          </div>
+          <textarea name="message" placeholder="Mensaje (opcional)" aria-label="Mensaje"></textarea>
+          <button type="submit" class="btn-primary" data-i18n="contact.form.submit">Solicitar reserva</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,104 @@
+:root{
+  --font-base: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --color-primary: #0D6EFD;
+  --color-accent: #FF7A59;
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --gap: 16px;
+}
+*{box-sizing:border-box}
+body{font-family:var(--font-base);margin:0;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.95);backdrop-filter:blur(6px);border-bottom:1px solid #eee}
+.header-inner{display:flex;align-items:center;gap:12px}
+.brand{font-weight:700;color:var(--color-primary);font-size:1.5rem;text-decoration:none}
+.nav-desktop{margin-left:24px;display:flex;gap:16px}
+.nav-desktop a{color:var(--muted);text-decoration:none}
+.actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn-icon{background:transparent;border:0;font-size:1.1rem;cursor:pointer}
+.btn-primary{background:var(--color-primary);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none}
+.btn-outline{padding:8px 12px;border-radius:8px;border:1px solid #ddd;text-decoration:none;color:var(--text)}
+.mobile-only{display:none}
+
+/* Mobile nav */
+.mobile-nav{display:none;background:#fff;border-top:1px solid #eee;padding:12px}
+.mobile-nav a{display:block;padding:8px 0;color:var(--text);text-decoration:none}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff}
+.hero-bg{background-image:url('https://norisk.mx/wp-content/uploads/2021/07/vehiculo-deportivo-blindado-1080x675.jpeg');background-size:cover;background-position:center;position:absolute;inset:0;filter:brightness(0.45)}
+.hero-content{position:relative;padding:80px 24px;max-width:800px}
+.hero h1{font-size:2rem;margin:0 0 12px}
+.hero p{color:rgba(255,255,255,0.9);margin:0 0 18px}
+.hero-ctas{display:flex;gap:12px}
+.hero-stats{display:flex;gap:24px;margin-top:24px}
+.hero-stats div{min-width:80px}
+.hero-stats strong{display:block;font-size:1.2rem}
+
+/* Sections */
+.section{padding:56px 0}
+.section.alt{background:#f8fafc}
+.lead{color:var(--muted);max-width:780px}
+.grid{display:grid;gap:16px}
+.features{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.card{background:var(--card);border-radius:12px;padding:18px;border:1px solid #eee}
+.card h3{margin:0 0 8px}
+
+/* Fleet */
+.categories{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.categories button{padding:8px 12px;border-radius:999px;border:0;cursor:pointer;background:#f1f5f9}
+.categories button.active{background:var(--color-primary);color:#fff}
+.fleet-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+.fleet-grid .card img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+.fleet-grid .card .price{color:var(--color-primary);font-weight:700}
+
+/* Steps */
+.steps{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.steps .card{position:relative;padding-top:28px}
+.steps .card::before{content:'';position:absolute;left:16px;top:-16px;width:44px;height:44px;border-radius:50%;background:var(--color-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* Testimonials */
+.testimonials{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+.testimonials img{width:56px;height:56px;border-radius:999px;object-fit:cover}
+
+/* FAQ */
+#faq-list .faq{border:1px solid #eee;border-radius:10px;margin-bottom:12px;overflow:hidden}
+#faq-list .faq button{width:100%;background:#fff;border:0;padding:16px;text-align:left;cursor:pointer}
+#faq-list .faq .answer{padding:16px;background:#fbfdff;border-top:1px solid #eee;display:none}
+
+/* CTA / Contact */
+.cta-section{position:relative;color:#fff;padding:48px 0}
+.cta-bg{background-image:url('https://images.pexels.com/photos/244206/pexels-photo-244206.jpeg?auto=compress&cs=tinysrgb&w=1600');background-size:cover;background-position:center;position:absolute;inset:0;filter:brightness(0.45)}
+.cta-grid{display:grid;grid-template-columns:1fr 420px;gap:32px;position:relative}
+.cta-info{padding:36px}
+.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.form-card{padding:20px;background:#fff;color:#111}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form-card input,.form-card select,.form-card textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e5e7eb}
+.form-card button{width:100%;padding:12px;border:0;border-radius:10px;background:var(--color-primary);color:#fff}
+
+/* Footer */
+.site-footer{background:#0f1724;color:#cbd5e1;padding:40px 0}
+.footer-inner{display:flex;gap:24px;align-items:flex-start}
+.footer-links{display:flex;gap:36px;margin-left:auto}
+.footer-links h4{margin:0 0 8px}
+.copyright{padding:18px 24px;text-align:center;color:#94a3b8}
+
+/* Utilities */
+.block{display:block}
+.text-center{text-align:center}
+.alert{padding:12px;border-radius:8px}
+.alert.success{background:#e6ffed;color:#065f46}
+
+@media (max-width:900px){
+  .nav-desktop{display:none}
+  .mobile-only{display:inline-block}
+  .mobile-nav{display:none}
+  .hero-content{padding:60px 16px}
+  .cta-grid{grid-template-columns:1fr}
+  .contact-cards{grid-template-columns:1fr}
+}

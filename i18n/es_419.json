@@ -1,0 +1,78 @@
+{
+  "brand":"Rent2Go",
+  "nav":{
+    "home":"Inicio",
+    "fleet":"Vehículos",
+    "how":"¿Cómo funciona?",
+    "requirements":"Requisitos",
+    "faq":"Preguntas",
+    "contact":"Contacto"
+  },
+  "auth":{
+    "login":"Iniciar sesión"
+  },
+  "cta":{
+    "reserve":"Reservar ahora"
+  },
+  "hero":{
+    "title":"Explora Perú con libertad y estilo",
+    "subtitle":"Rent2Go te ofrece la mejor flota de vehículos en Perú. Vehículos modernos, limpios y seguros para tu viaje.",
+    "cta1":"Explorar vehículos",
+    "cta2":"¿Cómo funciona?",
+    "stat1":"Vehículos",
+    "stat2":"Clientes satisfechos",
+    "stat3":"Ciudades",
+    "stat4":"Soporte"
+  },
+  "features":{
+    "title":"¿Por qué elegir Rent2Go?",
+    "lead":"Nuestra misión es brindar la mejor experiencia de alquiler de vehículos en Perú, con un servicio de alta calidad y atención personalizada."
+  },
+  "fleet":{
+    "title":"Nuestra Flota",
+    "lead":"Explora nuestra amplia selección de vehículos y encuentra el que mejor se adapte a tus necesidades."
+  },
+  "how":{
+    "title":"¿Cómo funciona?",
+    "lead":"Alquilar con Rent2Go es rápido y sencillo. Sigue estos simples pasos."
+  },
+  "requirements":{
+    "title":"Requisitos y seguridad",
+    "lead":"En Rent2Go priorizamos la seguridad de nuestros clientes y vehículos."
+  },
+  "testimonials":{
+    "title":"Lo que dicen nuestros clientes",
+    "lead":"Nos enorgullece brindar un servicio excepcional. Estas son algunas experiencias de nuestros clientes."
+  },
+  "faq":{
+    "title":"Preguntas frecuentes",
+    "lead":"Encuentra respuestas a las preguntas más comunes sobre nuestro servicio de alquiler de vehículos."
+  },
+  "contact":{
+    "title":"¿Listo para explorar Perú con estilo?",
+    "lead":"Reserva tu vehículo ahora y disfruta de una experiencia de alquiler sin complicaciones con Rent2Go.",
+    "location":{
+      "title":"Ubicación",
+      "value":"Av. La Marina 3245, San Miguel — Lima, Perú"
+    },
+    "contact":{
+      "title":"Contáctanos",
+      "value":"+51 1 234 5678\ninfo@rent2go.pe"
+    },
+    "hours":{
+      "title":"Horario",
+      "value":"Lun-Vie 8:00-20:00\nSáb-Dom 9:00-18:00"
+    },
+    "form":{
+      "title":"Reserva tu vehículo",
+      "select":"Selecciona un tipo de vehículo",
+      "submit":"Solicitar reserva"
+    }
+  },
+  "footer":{
+    "description":"Brindando experiencias de alquiler de vehículos excepcionales en todo Perú.",
+    "company":"Empresa",
+    "services":"Servicios",
+    "info":"Información"
+  }
+}
