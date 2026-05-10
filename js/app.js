@@ -39,6 +39,8 @@
     if(oldMain) oldMain.remove()
     applyTranslations()
     initUI()
+    // Apply translations again after dynamic content is rendered
+    setTimeout(()=>applyTranslations(), 100)
   }
 
   function applyTranslations(){
@@ -47,6 +49,9 @@
       const val = t(key)
       if(el.tagName.toLowerCase() === 'input' || el.tagName.toLowerCase() === 'textarea'){
         el.setAttribute('placeholder', val)
+      } else if(el.tagName.toLowerCase() === 'select'){
+        // For select elements, keep the placeholder text or label as data-i18n
+        if(!el.value || el.value === '') el.textContent = val
       } else {
         el.textContent = val
       }
@@ -54,9 +59,17 @@
   }
 
   function initUI(){
-    // theme toggle
+  // Theme toggle
     const themeToggle = document.getElementById('theme-toggle')
-    if(themeToggle) themeToggle.addEventListener('click', ()=> document.documentElement.classList.toggle('dark'))
+    const isDarkMode = localStorage.getItem('r2g_theme') === 'dark'
+    if(isDarkMode) document.documentElement.classList.add('dark')
+    
+    if(themeToggle){
+      themeToggle.addEventListener('click', ()=>{
+        const isDark = document.documentElement.classList.toggle('dark')
+        localStorage.setItem('r2g_theme', isDark ? 'dark' : 'light')
+      })
+    }
 
     // mobile menu
     const menuToggle = document.getElementById('menu-toggle')
@@ -97,12 +110,12 @@
 
   // Data and renderers (same content as before)
   const featuresData = [
-    { titleKey: 'features.items.0.title', descKey: 'features.items.0.desc', title: 'Flota Premium', description: 'Vehículos modernos y bien mantenidos para garantizar tu seguridad y confort.' },
-    { title: 'Reservas Flexibles', description: 'Modifica o cancela tu reserva sin complicaciones hasta 48 horas antes.' },
-    { title: 'Proceso Sencillo', description: 'Reserva en línea o por teléfono y recoge tu vehículo en minutos.' },
-    { title: 'Servicio 24/7', description: 'Asistencia en carretera y soporte al cliente disponible las 24 horas.' },
-    { title: 'Tarifas Transparentes', description: 'Sin cargos ocultos. Nuestros precios incluyen seguro básico y kilometraje ilimitado.' },
-    { title: 'Limpieza Garantizada', description: 'Todos nuestros vehículos pasan por un riguroso proceso de limpieza y desinfección.' },
+    { titleKey: 'features.items.0.title', descKey: 'features.items.0.desc' },
+    { titleKey: 'features.items.1.title', descKey: 'features.items.1.desc' },
+    { titleKey: 'features.items.2.title', descKey: 'features.items.2.desc' },
+    { titleKey: 'features.items.3.title', descKey: 'features.items.3.desc' },
+    { titleKey: 'features.items.4.title', descKey: 'features.items.4.desc' },
+    { titleKey: 'features.items.5.title', descKey: 'features.items.5.desc' },
   ]
 
   function renderFeatures(){
@@ -112,18 +125,24 @@
     featuresData.forEach(f=>{
       const el = document.createElement('div')
       el.className = 'card'
-      el.innerHTML = `<h3>${f.title}</h3><p class="muted">${f.description}</p>`
+      el.innerHTML = `<h3>${t(f.titleKey)}</h3><p class="muted">${t(f.descKey)}</p>`
       container.appendChild(el)
     })
   }
 
-  const categories = [ { id: 'all', name: 'Todos' }, { id: 'Económico', name: 'Económicos' }, { id: 'suv', name: 'SUVs' }, { id: 'Lujo', name: 'Lujo' }, { id: 'vans', name: 'Vans' } ]
+  const categories = [
+    { id: 'all', nameKey: 'fleet.categories.all' },
+    { id: 'economic', nameKey: 'fleet.categories.economic' },
+    { id: 'suv', nameKey: 'fleet.categories.suv' },
+    { id: 'luxury', nameKey: 'fleet.categories.luxury' },
+    { id: 'vans', nameKey: 'fleet.categories.vans' }
+  ]
   const vehicles = [
-    { id: 1, name: 'Toyota Yaris', category: 'Económico', image: 'https://images.pexels.com/photos/1638459/pexels-photo-1638459.jpeg', price: 35, features: ['5 pasajeros','A/C','Manual'] },
+    { id: 1, name: 'Toyota Yaris', category: 'economic', image: 'https://images.pexels.com/photos/1638459/pexels-photo-1638459.jpeg', price: 35, features: ['5 pasajeros','A/C','Manual'] },
     { id: 2, name: 'Kia Sportage', category: 'suv', image: 'https://images.pexels.com/photos/1592384/pexels-photo-1592384.jpeg', price: 55, features: ['5 pasajeros','A/C','Automático'] },
-    { id: 3, name: 'BMW Serie 3', category: 'Lujo', image: 'https://images.pexels.com/photos/892522/pexels-photo-892522.jpeg', price: 95, features: ['5 pasajeros','A/C','Automático'] },
+    { id: 3, name: 'BMW Serie 3', category: 'luxury', image: 'https://images.pexels.com/photos/892522/pexels-photo-892522.jpeg', price: 95, features: ['5 pasajeros','A/C','Automático'] },
     { id: 4, name: 'Hyundai H1', category: 'vans', image: 'https://images.pexels.com/photos/2533092/pexels-photo-2533092.jpeg', price: 75, features: ['12 pasajeros','A/C'] },
-    { id: 5, name: 'Suzuki Swift', category: 'Económico', image: 'https://images.pexels.com/photos/1592261/pexels-photo-1592261.jpeg', price: 32, features: ['5 pasajeros','A/C','Manual'] },
+    { id: 5, name: 'Suzuki Swift', category: 'economic', image: 'https://images.pexels.com/photos/1592261/pexels-photo-1592261.jpeg', price: 32, features: ['5 pasajeros','A/C','Manual'] },
     { id: 6, name: 'Toyota RAV4', category: 'suv', image: 'https://images.pexels.com/photos/13001670/pexels-photo-13001670.jpeg', price: 60, features: ['5 pasajeros','A/C','Automático'] },
   ]
 
@@ -134,7 +153,7 @@
     catContainer.innerHTML = ''
     categories.forEach(cat=>{
       const btn = document.createElement('button')
-      btn.textContent = cat.name
+      btn.textContent = t(cat.nameKey)
       btn.dataset.id = cat.id
       if(cat.id === 'all') btn.classList.add('active')
       btn.addEventListener('click', ()=> setActiveCategory(cat.id, btn))
@@ -145,7 +164,18 @@
       list.forEach(v=>{
         const card = document.createElement('div')
         card.className = 'card'
-        card.innerHTML = `\n          <div class="img-wrap"><img src="${v.image}" alt="${v.name}"/></div>\n          <h3>${v.name}</h3>\n          <div class="tags">${v.features.map(f=>`<span class="tag">${f}</span>`).join(' ')}</div>\n          <div class="fleet-footer"><div class="price">$${v.price} <small>/día</small></div><a class="btn-primary" href="#contact">${t('cta.reserve')||'Reservar'}</a></div>\n        `
+        card.innerHTML = `
+          <div class="img-wrap">
+            <img src="${v.image}" alt="${v.name}" loading="lazy"/>
+            <div class="category-badge">${t(`fleet.categories.${v.category}`)}</div>
+          </div>
+          <h3>${v.name}</h3>
+          <div class="tags">${v.features.map(f=>`<span class="tag">${f}</span>`).join('')}</div>
+          <div class="fleet-footer">
+            <div class="price">$${v.price}<small>/day</small></div>
+            <button class="btn-primary">${t('cta.reserve')||'Reservar'}</button>
+          </div>
+        `
         fleetGrid.appendChild(card)
       })
     }
@@ -161,78 +191,162 @@
 
   function renderSteps(){
     const steps = [
-      { number: 1, title: 'Elige tu vehículo', description: 'Explora nuestra flota y selecciona el vehículo.' },
-      { number: 2, title: 'Reserva en línea', description: 'Completa el formulario y recibe confirmación.' },
-      { number: 3, title: 'Prepara los documentos', description: 'Licencia, ID y tarjeta de crédito.' },
-      { number: 4, title: 'Recoge el vehículo', description: 'Inspección y firma del contrato.' },
-      { number: 5, title: 'Disfruta tu viaje', description: 'Soporte 24/7 disponible.' },
-      { number: 6, title: 'Devuelve el vehículo', description: 'Entrega según lo acordado.' },
+      { number: 1, titleKey: 'how.steps.1.title', descKey: 'how.steps.1.desc' },
+      { number: 2, titleKey: 'how.steps.2.title', descKey: 'how.steps.2.desc' },
+      { number: 3, titleKey: 'how.steps.3.title', descKey: 'how.steps.3.desc' },
+      { number: 4, titleKey: 'how.steps.4.title', descKey: 'how.steps.4.desc' },
+      { number: 5, titleKey: 'how.steps.5.title', descKey: 'how.steps.5.desc' },
+      { number: 6, titleKey: 'how.steps.6.title', descKey: 'how.steps.6.desc' },
     ]
     const cont = document.getElementById('how-steps')
     if(!cont) return
     cont.innerHTML = ''
-    steps.forEach(s=>{ const el=document.createElement('div'); el.className='card'; el.innerHTML=`<div class="badge">${s.number}</div><h3>${s.title}</h3><p class="muted">${s.description}</p>`; cont.appendChild(el) })
+    steps.forEach(s=>{
+      const el=document.createElement('div')
+      el.className='card'
+      el.setAttribute('data-number', s.number)
+      el.innerHTML=`<h3>${t(s.titleKey)}</h3><p class="muted">${t(s.descKey)}</p>`
+      cont.appendChild(el)
+    })
   }
 
   function renderRequirements(){
-    const requirements = [
-      { title: 'Requisitos para conductores', items: ['Edad mínima de 23 años', 'Licencia con 2 años de antigüedad', 'DNI o pasaporte'] },
-      { title: 'Requisitos financieros', items: ['Tarjeta de crédito a nombre del conductor', 'Depósito de seguridad', 'Pago anticipado'] },
-      { title: 'Documentos adicionales', items: ['Comprobante de hospedaje', 'Contacto de emergencia', 'Itinerario de viaje'] },
-    ]
     const reqContainer = document.getElementById('requirements-list')
-    if(!reqContainer) return
-    reqContainer.innerHTML = ''
-    requirements.forEach(r=>{ const el=document.createElement('div'); el.className='card'; el.innerHTML=`<h3>${r.title}</h3><ul>${r.items.map(i=>`<li>${i}</li>`).join('')}</ul>`; reqContainer.appendChild(el) })
+    if(reqContainer){
+      reqContainer.innerHTML = ''
+      const req = [
+        { titleKey: 'requirements.driver.title', items: 'requirements.driver.items' },
+        { titleKey: 'requirements.financial.title', items: 'requirements.financial.items' },
+        { titleKey: 'requirements.documents.title', items: 'requirements.documents.items' },
+      ]
+      req.forEach(r=>{
+        const el=document.createElement('div')
+        el.className='card'
+        const itemsKey = r.items.split('.')[1]
+        const itemsList = translations.requirements[itemsKey]?.items || []
+        el.innerHTML=`<h3>${t(r.titleKey)}</h3><ul>${itemsList.map(i=>`<li>${i}</li>`).join('')}</ul>`
+        reqContainer.appendChild(el)
+      })
+    }
 
     const secContainer = document.getElementById('security-measures')
-    if(!secContainer) return
-    const sec = [
-      { title: 'Verificación de identidad', desc: 'Validamos minuciosamente todos los documentos.' },
-      { title: 'Seguimiento GPS', desc: 'Nuestros vehículos cuentan con sistemas de seguimiento GPS.' },
-      { title: 'Seguros completos', desc: 'Ofrecemos diferentes opciones de cobertura.' },
-      { title: 'Inspección detallada', desc: 'Inspección antes y después de cada alquiler.' },
-    ]
-    const secWrap = document.createElement('div')
-    secWrap.className = 'grid'
-    sec.forEach(s=>{ const c=document.createElement('div'); c.className='card'; c.innerHTML=`<h4>${s.title}</h4><p class="muted">${s.desc}</p>`; secWrap.appendChild(c) })
-    secContainer.appendChild(secWrap)
+    if(secContainer){
+      secContainer.innerHTML = ''
+      const sec = [
+        { titleKey: 'requirements.security.1.title', descKey: 'requirements.security.1.desc' },
+        { titleKey: 'requirements.security.2.title', descKey: 'requirements.security.2.desc' },
+        { titleKey: 'requirements.security.3.title', descKey: 'requirements.security.3.desc' },
+        { titleKey: 'requirements.security.4.title', descKey: 'requirements.security.4.desc' },
+      ]
+      secContainer.className = 'security-measures'
+      sec.forEach(s=>{
+        const c=document.createElement('div')
+        c.className='card'
+        c.innerHTML=`<h4>${t(s.titleKey)}</h4><p class="muted">${t(s.descKey)}</p>`
+        secContainer.appendChild(c)
+      })
+    }
   }
 
   function renderTestimonials(){
     const testimonials = [
-      { name:'Carlos Mendoza', location:'Lima', avatar:'https://randomuser.me/api/portraits/men/32.jpg', rating:5, text:'Excelente servicio.' },
-      { name:'María Fernández', location:'Arequipa', avatar:'https://randomuser.me/api/portraits/women/44.jpg', rating:5, text:'La atención fue impecable.' },
-      { name:'Juan García', location:'Cusco', avatar:'https://randomuser.me/api/portraits/men/62.jpg', rating:4, text:'Muy buena experiencia.' },
-      { name:'Ana López', location:'Trujillo', avatar:'https://randomuser.me/api/portraits/women/68.jpg', rating:5, text:'Increíble servicio al cliente.' },
+      { nameKey: 'testimonials.items.1.name', locationKey: 'testimonials.items.1.location', textKey: 'testimonials.items.1.text', avatar:'https://randomuser.me/api/portraits/men/32.jpg' },
+      { nameKey: 'testimonials.items.2.name', locationKey: 'testimonials.items.2.location', textKey: 'testimonials.items.2.text', avatar:'https://randomuser.me/api/portraits/women/44.jpg' },
+      { nameKey: 'testimonials.items.3.name', locationKey: 'testimonials.items.3.location', textKey: 'testimonials.items.3.text', avatar:'https://randomuser.me/api/portraits/men/62.jpg' },
+      { nameKey: 'testimonials.items.4.name', locationKey: 'testimonials.items.4.location', textKey: 'testimonials.items.4.text', avatar:'https://randomuser.me/api/portraits/women/68.jpg' },
     ]
     const tContainer = document.getElementById('testimonials-list')
     if(!tContainer) return
     tContainer.innerHTML = ''
-    testimonials.forEach(t=>{ const c=document.createElement('div'); c.className='card'; c.innerHTML=`<div style="display:flex;gap:12px;align-items:center"><img src="${t.avatar}" alt="${t.name}"><div><strong>${t.name}</strong><div class="muted">${t.location}</div></div></div><p class="muted">${t.text}</p>`; tContainer.appendChild(c) })
+    testimonials.forEach(tm=>{
+      const c=document.createElement('div')
+      c.className='card'
+      c.innerHTML=`
+        <div class="profile">
+          <img src="${tm.avatar}" alt="${t(tm.nameKey)}"/>
+          <div class="profile-info">
+            <strong>${t(tm.nameKey)}</strong>
+            <div class="location">${t(tm.locationKey)}</div>
+            <div class="rating">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+          </div>
+        </div>
+        <p class="muted">"${t(tm.textKey)}"</p>
+      `
+      tContainer.appendChild(c)
+    })
   }
 
   function renderFAQ(){
     const faqs = [
-      { q:'¿Cuál es la edad mínima para alquilar un vehículo?', a:'La edad mínima para alquilar un vehículo estándar es de 23 años. Para vehículos de lujo y SUVs se requiere 25 años.' },
-      { q:'¿Qué documentos necesito?', a:'Licencia válida, DNI o pasaporte y tarjeta de crédito a nombre del conductor.' },
-      { q:'Políticas de combustible?', a:'Entregamos con tanque lleno. Si se devuelve sin combustible se aplicará cargo.' },
-      { q:'Qué incluye el precio?', a:'Incluye alquiler, seguro básico y kilometraje ilimitado. No incluye combustible ni multas.' },
+      { qKey: 'faq.items.1.q', aKey: 'faq.items.1.a' },
+      { qKey: 'faq.items.2.q', aKey: 'faq.items.2.a' },
+      { qKey: 'faq.items.3.q', aKey: 'faq.items.3.a' },
+      { qKey: 'faq.items.4.q', aKey: 'faq.items.4.a' },
     ]
     const faqList = document.getElementById('faq-list')
     if(!faqList) return
     faqList.innerHTML = ''
-    faqs.forEach((f,i)=>{ const el=document.createElement('div'); el.className='faq'; el.innerHTML=`<button aria-expanded="false">${f.q}</button><div class="answer">${f.a}</div>`; faqList.appendChild(el) })
-    document.querySelectorAll('#faq-list .faq button').forEach(btn=>btn.addEventListener('click',()=>{ const ans=btn.nextElementSibling; const open=ans.style.display==='block'; document.querySelectorAll('#faq-list .answer').forEach(a=>a.style.display='none'); if(!open) ans.style.display='block' }))
+    faqs.forEach((f,i)=>{
+      const el=document.createElement('div')
+      el.className='faq'
+      el.innerHTML=`
+        <button aria-expanded="false">
+          ${t(f.qKey)}
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="answer">${t(f.aKey)}</div>
+      `
+      faqList.appendChild(el)
+    })
+    document.querySelectorAll('#faq-list .faq button').forEach(btn=>btn.addEventListener('click',()=>{
+      const parent = btn.parentElement
+      const ans = btn.nextElementSibling
+      const open = parent.classList.contains('open')
+      document.querySelectorAll('#faq-list .faq').forEach(el=>el.classList.remove('open'))
+      document.querySelectorAll('#faq-list button').forEach(b=>b.setAttribute('aria-expanded','false'))
+      if(!open){
+        parent.classList.add('open')
+        btn.setAttribute('aria-expanded','true')
+      }
+    }))
   }
 
   function initForm(){
     const form = document.getElementById('contact-form')
     if(!form) return
+    // Update form labels and placeholders
+    const fullnameInput = form.querySelector('input[type="text"]')
+    const emailInput = form.querySelector('input[type="email"]')
+    const phoneInput = form.querySelector('input[type="tel"]')
+    const selectVehicle = form.querySelector('select')
+    const startDate = form.querySelectorAll('input[type="date"]')[0]
+    const endDate = form.querySelectorAll('input[type="date"]')[1]
+    const message = form.querySelector('textarea')
+    const submit = form.querySelector('button[type="submit"]')
+    
+    if(fullnameInput) fullnameInput.setAttribute('placeholder', t('contact.form.fullname'))
+    if(emailInput) emailInput.setAttribute('placeholder', t('contact.form.email'))
+    if(phoneInput) phoneInput.setAttribute('placeholder', t('contact.form.phone'))
+    if(startDate) startDate.setAttribute('data-i18n', 'contact.form.startdate')
+    if(endDate) endDate.setAttribute('data-i18n', 'contact.form.enddate')
+    if(message) message.setAttribute('placeholder', t('contact.form.message'))
+    if(submit) submit.textContent = t('contact.form.submit')
+    
     form.addEventListener('submit', (e)=>{
       e.preventDefault()
       const success = document.getElementById('form-success')
-      if(success) success.style.display = 'block'
+      if(success){
+        success.textContent = t('contact.success') || 'Message sent successfully!'
+        success.style.display = 'block'
+      }
       form.reset()
       setTimeout(()=> success.style.display='none',3000)
     })
